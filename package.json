@@ -15,7 +15,7 @@
     "test:suggestion-clusters": "node tests/suggestions-cluster-approve.test.mjs",
     "search:index": "node scripts/build-search-index.mjs",
     "test:search": "node --test tests/search.test.mjs",
-    "test": "npm run test:format-rules && npm run test:guest-normalization && npm run test:topic-normalization && npm run test:works-entity && npm run test:suggestion-clusters && npm run test:search && npm run test:ui",
+    "test": "npm run test:format-rules && npm run test:guest-normalization && npm run test:topic-normalization && npm run test:works-entity && npm run test:suggestion-clusters && npm run test:search && node --test tests/parse-model.test.mjs && npm run test:ui",
     "test:ui": "node --test tests/ui.test.mjs",
     "search:evaluate": "node scripts/evaluate-search.mjs"
   },
