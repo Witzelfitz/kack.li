@@ -46,13 +46,13 @@ export function createParseService(openai) {
     if (!openai) throw new Error('OPENAI_API_KEY nicht gesetzt');
 
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: process.env.OPENAI_MODEL || 'gpt-6-luna',
+      reasoning_effort: 'none',
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: input },
       ],
       response_format: { type: 'json_object' },
-      temperature: 0.1,
     });
 
     return tryJsonObject(completion.choices[0]?.message?.content);
